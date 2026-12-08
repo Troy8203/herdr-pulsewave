@@ -4,7 +4,7 @@
 set -u
 export PATH="$PATH:/usr/bin:/usr/local/bin:$HOME/.local/bin"
 cmd="${1:-play-pause}"
-state="${HERDR_PLUGIN_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/herdr-nowplaying}"
+state="${HERDR_PLUGIN_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/herdr-pulsewave}"
 args=()
 if [[ -s "$state/player" ]]; then
   p="$(<"$state/player")"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Now Playing: a mini player for a herdr pane.
+"""Pulsewave: a mini player for a herdr pane.
 
 Shows what is playing on any MPRIS player (through playerctl): pixel-art cover,
 title, artist, cava bars and progress. Standard library only.
@@ -27,7 +27,7 @@ import zlib
 
 # ---------------------------------------------------------------- config ----
 STATE_DIR = os.environ.get("HERDR_PLUGIN_STATE_DIR") or os.path.expanduser(
-    "~/.local/state/herdr-nowplaying")
+    "~/.local/state/herdr-pulsewave")
 CONFIG_DIR = os.environ.get("HERDR_PLUGIN_CONFIG_DIR", "")
 os.makedirs(STATE_DIR, exist_ok=True)
 
@@ -504,7 +504,7 @@ class ArtLoader:
             path = os.path.join(cache, hashlib.sha1(url.encode()).hexdigest())
             if not os.path.exists(path):
                 try:
-                    req = urllib.request.Request(url, headers={"User-Agent": "nowplaying"})
+                    req = urllib.request.Request(url, headers={"User-Agent": "pulsewave"})
                     with urllib.request.urlopen(req, timeout=5) as r:
                         data = r.read(5_000_000)
                     with open(path + ".tmp", "wb") as f:

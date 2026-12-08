@@ -1,5 +1,5 @@
-id = "troy.nowplaying"
-name = "Now Playing"
+id = "pulsewave"
+name = "Pulsewave"
 version = "0.1.0"
 min_herdr_version = "0.9.5"
 description = "Mini player for any MPRIS source: pixel-art cover, progress and cava bars"
@@ -7,7 +7,7 @@ platforms = ["linux"]
 
 [[panes]]
 id = "player"
-title = "Now Playing"
+title = "Pulsewave"
 placement = "split"
 command = ["python3", "player.py"]
 

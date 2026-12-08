@@ -1,9 +1,9 @@
 # Functions shared by the plugin scripts
 export PATH="$PATH:/usr/bin:/usr/local/bin:$HOME/.local/bin"
 HERDR="${HERDR_BIN_PATH:-herdr}"
-PLUGIN="${HERDR_PLUGIN_ID:-troy.nowplaying}"
-STATE="${HERDR_PLUGIN_STATE_DIR:-$HOME/.local/state/herdr/plugins/troy.nowplaying}"
-CFG="${HERDR_PLUGIN_CONFIG_DIR:-$HOME/.config/herdr/plugins/troy.nowplaying}/config.sh"
+PLUGIN="${HERDR_PLUGIN_ID:-pulsewave}"
+STATE="${HERDR_PLUGIN_STATE_DIR:-$HOME/.local/state/herdr/plugins/pulsewave}"
+CFG="${HERDR_PLUGIN_CONFIG_DIR:-$HOME/.config/herdr/plugins/pulsewave}/config.sh"
 mkdir -p "$STATE"
 NOWPLAYING_HEIGHT=7   # total pane rows (5 visible)
 [[ -f "$CFG" ]] && source "$CFG"
@@ -83,7 +83,7 @@ revive_player() {
   tail -n 10 "$log" >"$log.tmp" && mv "$log.tmp" "$log"
   if (( recent > 3 )); then
     rm -f "$STATE/enabled"
-    "$HERDR" notification show "Now Playing" \
+    "$HERDR" notification show "Pulsewave" \
       --body "The player closed several times in a row, so it was turned off. Toggle it to open it again." \
       --position bottom-left >/dev/null 2>&1
     echo "Closed too many times in a row: player turned off"

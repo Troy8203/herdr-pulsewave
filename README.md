@@ -1,4 +1,4 @@
-# Now Playing: a mini player for herdr
+# Pulsewave: a mini player for herdr
 
 Shows what is playing on any media player (Firefox/YouTube, Spotify, mpv, VLC...)
 at the bottom left of herdr: pixel-art cover, title, artist, cava bars and
@@ -32,23 +32,20 @@ sudo pacman -S playerctl cava jq python util-linux
 Optional: `chafa`, for non-PNG covers (Spotify, for example).
 
 ### 2. Install the plugin (from inside herdr)
-
-**From GitHub** (replace `USER` with the repository owner):
 ```sh
-herdr plugin install USER/herdr-nowplaying
+herdr plugin install Troy8203/herdr-pulsewave
 ```
 Update later with `herdr plugin update`.
 
-**From the `.tar.gz` file:**
+To work on the code instead, clone it and link the folder:
 ```sh
-tar -xzf herdr-nowplaying.tar.gz -C ~
-herdr plugin link ~/herdr-nowplaying
+git clone https://github.com/Troy8203/herdr-pulsewave.git
+herdr plugin link ./herdr-pulsewave
 ```
-In this case keep the folder where it is: herdr runs the plugin from there.
 
 ### 3. Turn it on
 ```sh
-herdr plugin action invoke troy.nowplaying.toggle
+herdr plugin action invoke pulsewave.toggle
 ```
 
 ### 4. Keybindings (optional)
@@ -57,25 +54,25 @@ Append to `~/.config/herdr/config.toml`:
 [[keys.command]]
 key = "prefix+m"
 type = "plugin_action"
-command = "troy.nowplaying.toggle"
+command = "pulsewave.toggle"
 description = "music: on/off"
 
 [[keys.command]]
 key = "prefix+space"
 type = "plugin_action"
-command = "troy.nowplaying.play-pause"
+command = "pulsewave.play-pause"
 description = "music: play/pause"
 
 [[keys.command]]
 key = "prefix+."
 type = "plugin_action"
-command = "troy.nowplaying.next"
+command = "pulsewave.next"
 description = "music: next"
 
 [[keys.command]]
 key = "prefix+shift+m"
 type = "plugin_action"
-command = "troy.nowplaying.prev"
+command = "pulsewave.prev"
 description = "music: previous"
 ```
 Then run `herdr server reload-config`. Change any key you already use; the
@@ -91,7 +88,7 @@ default prefix is `Ctrl+b`.
 - With several players, it shows the one that is playing.
 
 ## Configuration (optional)
-Create `config.sh` in the folder printed by `herdr plugin config-dir troy.nowplaying`,
+Create `config.sh` in the folder printed by `herdr plugin config-dir pulsewave`,
 then turn the player off and on:
 ```sh
 NOWPLAYING_PIXEL_SIZE=3  # pixel-art block size: 1 sharp, 2 fine, 4 chunky
@@ -101,8 +98,8 @@ NOWPLAYING_ICONS=nerd    # nerd | text (icon shown when there is no cover)
 ```
 
 ## Troubleshooting
-- Logs: `herdr plugin log list --plugin troy.nowplaying`
-- Drawing errors: `~/.local/state/herdr/plugins/troy.nowplaying/error.log`
+- Logs: `herdr plugin log list --plugin pulsewave`
+- Drawing errors: `~/.local/state/herdr/plugins/pulsewave/error.log`
 - Not visible: unzoom (`prefix+z`) or run the `toggle` action twice.
 - "Nothing playing": check that `playerctl status` answers.
 - Empty gap where the cover should be: your terminal does not show images; set
@@ -110,13 +107,12 @@ NOWPLAYING_ICONS=nerd    # nerd | text (icon shown when there is no cover)
 - Flat bars while music plays: check that `cava` works on its own.
 
 ## Uninstall
-Turn it off first (`prefix+m`). If installed from GitHub:
+Turn it off first (`prefix+m`). If you installed it from GitHub:
 ```sh
-herdr plugin uninstall troy.nowplaying
+herdr plugin uninstall pulsewave
 ```
-If linked from the `.tar.gz`:
+If you linked a clone:
 ```sh
-herdr plugin unlink troy.nowplaying
-rm -rf ~/herdr-nowplaying
+herdr plugin unlink pulsewave
 ```
 Remove the keybindings from `config.toml` as well.
