@@ -1,0 +1,55 @@
+id = "troy.nowplaying"
+name = "Now Playing"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Mini player for any MPRIS source: pixel-art cover, progress and cava bars"
+platforms = ["linux"]
+
+[[panes]]
+id = "player"
+title = "Now Playing"
+placement = "split"
+command = ["python3", "player.py"]
+
+[[actions]]
+id = "toggle"
+title = "Toggle player"
+contexts = ["workspace"]
+command = ["bash", "bin/toggle.sh"]
+
+[[actions]]
+id = "play-pause"
+title = "Play/pause"
+contexts = ["workspace"]
+command = ["bash", "bin/ctl.sh", "play-pause"]
+
+[[actions]]
+id = "next"
+title = "Next"
+contexts = ["workspace"]
+command = ["bash", "bin/ctl.sh", "next"]
+
+[[actions]]
+id = "prev"
+title = "Previous"
+contexts = ["workspace"]
+command = ["bash", "bin/ctl.sh", "previous"]
+
+[[startup]]
+command = ["bash", "bin/startup.sh"]
+
+[[events]]
+on = "tab.focused"
+command = ["bash", "bin/follow.sh"]
+
+[[events]]
+on = "workspace.focused"
+command = ["bash", "bin/follow.sh"]
+
+[[events]]
+on = "pane.closed"
+command = ["bash", "bin/revive.sh"]
+
+[[events]]
+on = "pane.exited"
+command = ["bash", "bin/revive.sh"]
